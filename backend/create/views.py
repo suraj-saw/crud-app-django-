@@ -1,14 +1,19 @@
 from django.shortcuts import redirect, render
 
-from accounts.forms import UserForm
+from accounts.decorators import jwt_required
+from accounts.forms import UserProfileForm
 
 
+@jwt_required
 def create_user(request):
     if request.method == 'POST':
-        form = UserForm(request.POST)
+        form = UserProfileForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect('retrieve_list')
+            profile = form.save(commit=False)
+            profile.created_by = request.user
+            profile.save()
+            return redirect('home')
     else:
-        form = UserForm()
+        form = UserProfileForm()
+
     return render(request, 'create/create_user.html', {'form': form})

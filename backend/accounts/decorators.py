@@ -25,3 +25,18 @@ def jwt_required(view_func):
         return view_func(request, *args, **kwargs)
 
     return wrapper
+
+
+def jwt_optional(view_func):
+    @wraps(view_func)
+    def wrapper(request, *args, **kwargs):
+        token = request.COOKIES.get(settings.JWT_ACCESS_COOKIE_NAME)
+        if token:
+            try:
+                payload = decode_token(token, expected_type='access')
+                request.user = User.objects.get(pk=payload['sub'])
+            except (jwt.ExpiredSignatureError, jwt.InvalidTokenError, User.DoesNotExist):
+                pass
+        return view_func(request, *args, **kwargs)
+
+    return wrapper

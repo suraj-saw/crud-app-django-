@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Delete User</h2>
+<h2>Delete User Details</h2>
 
-<p>Are you sure you want to delete <strong>{{ user.username }}</strong> ({{ user.email }})?</p>
+<p>Are you sure you want to delete the details for <strong>{{ profile.username }}</strong> ({{ profile.email }})?</p>
+<p>Your login account will stay active.</p>
 
 <form method="post">
     {% csrf_token %}
