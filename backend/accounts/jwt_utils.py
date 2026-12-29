@@ -1,6 +1,7 @@
 from django.conf import settings
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
+from django.contrib.auth import get_user_model
 
 
 def generate_token_pair(user) -> dict:
@@ -14,7 +15,7 @@ def generate_token_pair(user) -> dict:
 def rotate_refresh_token(raw_refresh: str) -> dict:
     old_refresh = RefreshToken(raw_refresh)
     user_id = old_refresh[settings.SIMPLE_JWT.get('USER_ID_CLAIM', 'user_id')]
-    from django.contrib.auth import get_user_model
+    
     user = get_user_model().objects.get(pk=user_id)
 
     if settings.SIMPLE_JWT.get('ROTATE_REFRESH_TOKENS'):
