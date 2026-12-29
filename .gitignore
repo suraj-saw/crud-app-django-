@@ -11,8 +11,8 @@ __pycache__/
 .pytest_cache/
 
 # Django database & static/media files
-backend/db.sqlite3
-backend/db.sqlite3-journal
+backend/db*.sqlite3
+backend/db*.sqlite3-journal
 backend/media/
 staticfiles/
 
