@@ -1,7 +1,8 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import UserDetail
+User = get_user_model()
 
 
 class UserCRUDTests(TestCase):
@@ -16,20 +17,17 @@ class UserCRUDTests(TestCase):
             'email': 'alice@example.com',
         })
         self.assertRedirects(response, reverse('retrieve_list'))
-        self.assertTrue(UserDetail.objects.filter(username='alice', email='alice@example.com').exists())
+        user = User.objects.get(username='alice', email='alice@example.com')
+        self.assertFalse(user.has_usable_password())
 
-    def test_retrieve_list_and_detail(self):
-        user = UserDetail.objects.create(username='bob', email='bob@example.com')
+    def test_retrieve_list(self):
+        User.objects.create(username='bob', email='bob@example.com')
         list_response = self.client.get(reverse('retrieve_list'))
         self.assertContains(list_response, 'bob')
         self.assertContains(list_response, 'bob@example.com')
 
-        detail_response = self.client.get(reverse('retrieve_detail', args=[user.pk]))
-        self.assertContains(detail_response, 'bob')
-        self.assertContains(detail_response, 'bob@example.com')
-
     def test_update_user(self):
-        user = UserDetail.objects.create(username='carol', email='carol@example.com')
+        user = User.objects.create(username='carol', email='carol@example.com')
         list_response = self.client.get(reverse('update_list'))
         self.assertContains(list_response, 'carol')
 
@@ -43,10 +41,10 @@ class UserCRUDTests(TestCase):
         self.assertEqual(user.email, 'carol.updated@example.com')
 
     def test_delete_user(self):
-        user = UserDetail.objects.create(username='dave', email='dave@example.com')
+        user = User.objects.create(username='dave', email='dave@example.com')
         list_response = self.client.get(reverse('delete_list'))
         self.assertContains(list_response, 'dave')
 
         response = self.client.post(reverse('delete_user', args=[user.pk]))
         self.assertRedirects(response, reverse('retrieve_list'))
-        self.assertFalse(UserDetail.objects.filter(pk=user.pk).exists())
+        self.assertFalse(User.objects.filter(pk=user.pk).exists())

@@ -1,13 +1,9 @@
-from django.shortcuts import get_object_or_404, render
+from django.contrib.auth import get_user_model
+from django.shortcuts import render
 
-from accounts.models import UserDetail
+User = get_user_model()
 
 
 def user_list(request):
-    users = UserDetail.objects.all().order_by('id')
+    users = User.objects.all().order_by('id')
     return render(request, 'retrieve/user_list.html', {'users': users})
-
-
-def user_detail(request, pk):
-    user = get_object_or_404(UserDetail, pk=pk)
-    return render(request, 'retrieve/user_detail.html', {'user': user})
