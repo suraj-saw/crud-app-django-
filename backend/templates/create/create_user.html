@@ -1,12 +1,12 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Create User</h2>
+<h2>Create User Details</h2>
 
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Create</button>
-    <a href="{% url 'retrieve_list' %}">Cancel</a>
+    <a href="{% url 'home' %}">Cancel</a>
 </form>
 {% endblock %}

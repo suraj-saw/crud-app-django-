@@ -1,12 +1,16 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Welcome</h2>
+<h2>Welcome{% if request.user.is_authenticated %}, {{ request.user.username }}{% endif %}</h2>
+{% if request.user.is_authenticated %}
 <p>Select a CRUD operation:</p>
 <ul>
-    <li><a href="{% url 'create_user' %}">Create User</a></li>
-    <li><a href="{% url 'retrieve_list' %}">Retrieve Users</a></li>
-    <li><a href="{% url 'update_list' %}">Update User</a></li>
-    <li><a href="{% url 'delete_list' %}">Delete User</a></li>
+    <li><a href="{% url 'create_user' %}">Create User Details</a></li>
+    <li><a href="{% url 'retrieve_list' %}">Retrieve User Details</a></li>
+    <li><a href="{% url 'update_list' %}">Update User Details</a></li>
+    <li><a href="{% url 'delete_list' %}">Delete User Details</a></li>
 </ul>
+{% else %}
+<p>Please <a href="{% url 'login' %}">log in</a> or <a href="{% url 'register' %}">register</a> to manage user details.</p>
+{% endif %}
 {% endblock %}

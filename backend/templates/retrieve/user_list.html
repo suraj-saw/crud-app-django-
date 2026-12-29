@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Retrieve Users</h2>
+<h2>Retrieve User Details</h2>
 
-{% if users %}
+{% if profiles %}
 <table border="1" cellpadding="6" cellspacing="0">
     <thead>
         <tr>
@@ -13,16 +13,16 @@
         </tr>
     </thead>
     <tbody>
-        {% for user in users %}
+        {% for profile in profiles %}
         <tr>
-            <td>{{ user.id }}</td>
-            <td>{{ user.username }}</td>
-            <td>{{ user.email }}</td>
+            <td>{{ profile.id }}</td>
+            <td>{{ profile.username }}</td>
+            <td>{{ profile.email }}</td>
         </tr>
         {% endfor %}
     </tbody>
 </table>
 {% else %}
-<p>No users found. <a href="{% url 'create_user' %}">Create the first user</a>.</p>
+<p>No user details found. <a href="{% url 'create_user' %}">Create the first entry</a>.</p>
 {% endif %}
 {% endblock %}

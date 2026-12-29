@@ -37,6 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
+    'rest_framework_simplejwt.token_blacklist',
     'accounts',
     'home',
     'create',
@@ -133,3 +135,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+from .jwt_settings import *
+
+SIMPLE_JWT['SIGNING_KEY'] = SECRET_KEY
+JWT_COOKIE_SECURE = not DEBUG

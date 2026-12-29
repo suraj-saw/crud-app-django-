@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h2>Update User</h2>
+<h2>Update User Details ({{ profile.username }})</h2>
 
 <form method="post">
     {% csrf_token %}
